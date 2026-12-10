@@ -46,7 +46,6 @@
   "nav": [
     { "label": "Úvod", "url": "/" },
     { "label": "Proč s námi", "url": "/proc/" },
-    { "label": "Ukázky", "url": "/ukazky/" },
     { "label": "Ceník", "url": "/cenik/" },
     { "label": "Kontakt", "url": "/kontakt/" }
   ]

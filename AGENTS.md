@@ -26,7 +26,6 @@ src/
     packages.json        # Start/Business/Premium (hours, price, desc, cta, featured, badge)
     includes.json        # sdílený seznam "V každém balíčku"
     references.json      # reference (name, desc, url, image)
-    demos.json           # ukázky: skupiny (name, desc) + items (title, url, image)
     services.json        # služby (icon, title, text)
     redirects.json       # přesměrování ze starých URL (from, to, note)
     lokalita.json        # 12 měst u Slaného pro /webove-stranky/<slug>/
@@ -37,8 +36,8 @@ src/
     cenik-strip.njk  refs-strip.njk  faq-strip.njk   # sdílené sekce pro detailní stránky
   css/style.css
   js/main.js             # mobilní menu + stín hlavičky
-  assets/                # favicon.svg, og-image.png, apple-touch-icon.png, reference/*.jpg, ukazky/*.jpg
-  index.njk  proc.njk  cenik.njk  kontakt.njk  ukazky.njk  404.njk
+  assets/                # favicon.svg, og-image.png, apple-touch-icon.png, reference/*.jpg
+  index.njk  proc.njk  cenik.njk  kontakt.njk  404.njk
   mapa-webu.njk                   # lidská mapa webu (všechny stránky na jednom místě)
   zpracovani-osobnich-udaju.njk   # právní text (přenesený ze starého webu)
   webove-stranky/index.njk        # rozcestník měst
@@ -98,17 +97,10 @@ eleventy.config.js            # filtry, kolekce, transform relativeLinks (root-r
 - Náhledy se generují jako **screenshoty** přes headless Chrome (viz níže), ukládají se jako JPEG (800×500, kvalita 78).
 - Odkazy na reference mají `target="_blank" rel="noopener"`.
 
-## Ukázky
+## Ukázky (zrušeno)
 
-- Stránka `/ukazky/` (`src/ukazky.njk`) vypisuje demo stránky **podle oboru** (Restaurace a jídlo, Zdraví a krása, Služby a řemesla, Oslavy a akce) — zdroj je nabídka `landingpage.cz`, obory mají po dvou designech (`-ds`/`-ms` = jiná firma i copy, ne dvě varianty téhož).
-- Data v `src/_data/demos.json`: pole témat (`name`, `desc`, `items[]` s `title`/`url`/`image`).
-- Náhledy v `src/assets/ukazky/*.jpg` (800×500, `lp-<slug>.jpg`) — screenshoty přes headless Chrome.
-- **Doména (landingpage.cz) se nepropaguje** — žádné odkazy na její homepage, žádné názvy domén v textu. Odkazuje se jen na konkrétní ukázkové stránky (`target="_blank" rel="noopener"`). Odkazy na `staticweb.cz` ani na `/crm-*`, `/srovnani-*` (404) sem nepatří.
-- Karty používají `.showcase` / `.showcase-item` (stejné jako reference), na mobilu 1 sloupec.
-- **Aktualizace nabídky (recept)**: zdrojem pravdy je `https://www.landingpage.cz/sitemap.xml`, ne homepage — ta v „Související" vypisuje i stránky, které v nabídce nejsou. U každé URL ověřit 200; mrtvé slugy se objevují postupně (našel jsem `/crm-pro-servisni-firmy`, `/staticke-webove-stranky` a `/srovnani-crm-2026` — všechny 404, ale v datech ještě byly). `-ds`/`-ms` = **dva designy téhož oboru** (jiná firma i copy; `-ds` delší, 10–15 sekcí, `-ms` kratší, 7–13), ne dvě varianty jednoho webu.
-- **Náhledy** se generují z živých stránek na 1280×800 (poměr 16:10, stejný jako `aspect-ratio` karty) a zmenšují na 800×500 JPEG q78; jméno `lp-<slug>.jpg` podle URL. Při odebrání ukázky náhled z `src/assets/ukazky/` smazat a dát `npm run clean` — build `_site` nečistí (gotcha 13), takže by se staré JPEG nasazovaly dál.
-- Po každé aktualizaci zkontrolovat: karet = `items` v JSON, každý `image` existuje v `_site`, v `_site/**/*.html` není `staticweb.cz` ani odkaz na homepage, a **externí** odkazy vrací 200 (interní audit je nekontroluje).
-- Skupina s jedinou kartou nechává v třísloupcové mřížce prázdné místo vpravo — buď ji spojit s jinou, nebo to nechat (konzistentní).
+- Samostatná stránka `/ukazky/` byla odstraněna i s daty (`src/_data/demos.json`) a náhledy (`src/assets/ukazky/`). Její roli převzala sekce **Referencí** na úvodu (`/#reference`); stará adresa `/ukázky` tam přesměrovává.
+- Karty referencí používají `.showcase` / `.showcase-item` (na mobilu 1 sloupec).
 
 ## Gotchas (na co jsem narazil)
 
@@ -181,7 +173,7 @@ Chrome je na `C:\Program Files\Google\Chrome\Application\chrome.exe` (i Edge). S
 - OG/Twitter náhled pro sdílení je **jeden pro celý web** (`assets/og-image.png`); stránka ho může přebít front matter `ogImage` + `ogImageAlt`; viz sekce „OG obrázky“ níže.
 - `sitemap.xml` (kolekce `sitemapPages`) a `robots.txt` se generují šablonami. Lidská obdoba je `/mapa-webu/` (vypisuje hlavní stránky, všech 12 měst, 16 oborů + odkaz na XML sitemap) a je odkazovaná z patičky.
 - Každá stránka: právě 1× `h1`, meta description cca 50–165 znaků, `noindex` u 404.
-- **Slugy jsou ASCII bez diakritiky**: `/cenik/`, `/ukazky/`, `/proc/`, `/kontakt/`, `/zpracovani-osobnich-udaju/`. Diakritické URL (starý web) se přesměrovávají — viz tabulka výše.
+- **Slugy jsou ASCII bez diakritiky**: `/cenik/`, `/proc/`, `/kontakt/`, `/zpracovani-osobnich-udaju/`. Diakritické URL (starý web) se přesměrovávají — viz tabulka výše.
 - **Přejmenování slugu** = přejmenovat soubor v `src/` + upravit `_data/site.json` (navigace), odkazy v šablonách a tento soubor. Redirect přidávej jen k URL, které byly **reálně nasazené** (nepublikovaný slug redirect nepotřebuje).
 
 ## SEO — lokality a obory
@@ -218,7 +210,7 @@ Cíl: být relevantní tvůrce webů pro **města a obce kolem Slaného** (Praha
   | --- | --- |
   | `/123stranky` | `/` |
   | `/reference` | `/#reference` |
-  | `/ukázky` | `/ukazky/` |
+  | `/ukázky` | `/#reference` |
   | `/poptávka` | `/kontakt/` |
   | `/návod-na-weby-google` | `/` |
   | `/zpracování-osobních-údajů` | `/zpracovani-osobnich-udaju/` |
